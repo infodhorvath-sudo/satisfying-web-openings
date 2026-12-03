@@ -19,25 +19,59 @@ The grey circle is the finger. The GIFs have no sound; [the live demo](https://i
 
 ## Install
 
-**Claude Code** (plugin, two commands):
+Pick the one you use. Each takes about a minute.
+
+### 🖥️ Claude Code (terminal, VS Code, desktop app)
+
+**Easiest: let Claude do it.** Paste this sentence into Claude Code:
+
+> Install the satisfying-openings skill from github.com/infodhorvath-sudo/satisfying-web-openings as a plugin.
+
+**Or type it yourself.** Run these two lines in Claude Code, one after the other:
 
 ```
 /plugin marketplace add infodhorvath-sudo/satisfying-web-openings
 /plugin install satisfying-openings@satisfying-web-openings
 ```
 
-**Claude Code** (just the skill folder):
+Then start a new Claude Code session. That's it.
+
+<details>
+<summary>Without the plugin system (copy the folder)</summary>
 
 ```bash
 git clone https://github.com/infodhorvath-sudo/satisfying-web-openings
 cp -r satisfying-web-openings/skills/satisfying-openings ~/.claude/skills/
 ```
 
-Use `.claude/skills/` inside a project instead of `~/.claude/skills/` to keep it to that project.
+To use it in one project only, copy it into that project's `.claude/skills/` folder instead.
+</details>
 
-**claude.ai** (and the Claude desktop app): download **`satisfying-openings.zip`** from the [latest release](https://github.com/infodhorvath-sudo/satisfying-web-openings/releases/latest), then upload it under *Settings → Capabilities → Skills*. Skills need code execution to be turned on.
+### 💬 claude.ai and the Claude app
 
-**Claude API / Agent SDK**: the skill is a standard `SKILL.md` folder at [`skills/satisfying-openings/`](skills/satisfying-openings/). Upload it as a custom skill, or load it from your agent's skills directory.
+1. Download **[satisfying-openings.zip](https://github.com/infodhorvath-sudo/satisfying-web-openings/releases/latest/download/satisfying-openings.zip)**. Don't unzip it.
+2. In Claude, open **Settings → Capabilities**.
+3. Make sure **Code execution and file creation** is on (skills need it).
+4. Under **Skills**, click **Upload skill** and choose the zip.
+5. Make sure the new skill's switch is on.
+
+### 🧩 Claude API / Agent SDK
+
+The skill is a standard folder with a `SKILL.md`: [`skills/satisfying-openings/`](skills/satisfying-openings/). Upload it as a custom skill, or put it in your agent's skills directory.
+
+### ✅ Check that it works
+
+Ask Claude:
+
+```
+Make my website's opening feel satisfying. What are my options?
+```
+
+If the skill is active, Claude talks about *one small act*, five openings (the landing, the press, the run, the pull, the switch), and what each device can hear and feel. You don't need to name the skill; Claude loads it when your request is about this kind of feel.
+
+### 🚫 No Claude? Use just the code
+
+Copy [`satisfying-opening.js`](skills/satisfying-openings/assets/satisfying-opening.js) into your site and add two lines (see [The drop-in](#the-drop-in-in-two-lines) below).
 
 ## Then just ask
 
