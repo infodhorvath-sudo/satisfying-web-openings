@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starter: The press opening on any brand</title>
+<style>
+  :root{--ink:#16120f;--accent:#ff5a1f;--paper:#fbf8f3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{display:flex;justify-content:space-between;align-items:center;padding:24px clamp(20px,5vw,72px)}
+  .logo{font-weight:800;font-size:22px;letter-spacing:-.01em;text-decoration:none;color:inherit;line-height:1}
+  nav{display:flex;gap:clamp(14px,3vw,32px);font-weight:500}
+  nav a{color:inherit;text-decoration:none}
+  main{padding:clamp(48px,14vh,160px) clamp(20px,5vw,72px) 96px;max-width:1100px}
+  h1{font-size:clamp(2.2rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 .5em;max-width:16ch}
+  p{max-width:38rem;color:#4a443e}
+  .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:2rem}
+  .btn{font:600 16px/1 inherit;font-family:inherit;border:0;border-radius:999px;padding:16px 26px;cursor:pointer;background:var(--accent);color:#fff}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .panel{margin-top:1.5rem;padding:20px 24px;border-radius:16px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06);max-width:38rem}
+  footer{padding:0 clamp(20px,5vw,72px) 40px;font-size:15px;color:#6b645c}
+  footer a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#" data-opening-target>Acme Studio</a>
+  <nav><a href="#">Work</a><a href="#">About</a><a href="#">Contact</a></nav>
+</header>
+<main>
+  <h1 data-opening-in>We make small things that feel good to use.</h1>
+  <p data-opening-in>This page is a starter. It opens with The press: one touch on a round, a hit you can see, hear and (on Android) feel, and the name flies to its place above.</p>
+  <div class="row" data-opening-in>
+    <button class="btn" id="more">Press me</button>
+    <a class="btn ghost" href="?opening=1">Play the opening again</a>
+  </div>
+  <div class="panel" id="panel" hidden>Panels open with weight: they grow, go a little too far and settle. Buttons give under the finger and pop on release. Same sounds as the opening.</div>
+</main>
+<footer><button id="snd" style="background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer">Sound is on</button></footer>
+
+<script>
+  window.SATISFYING_OPENING = { word: 'Acme Studio', mark: 'A', ink: '#16120f', accent: '#ff5a1f', paper: '#fbf8f3' };
+</script>
+<script src="../../skills/satisfying-openings/assets/satisfying-opening.js"></script>
+<script>
+  var S = window.SatisfyingOpening;
+  document.querySelectorAll('.btn').forEach(function (b) { S.press(b); });
+  document.getElementById('more').addEventListener('click', function () {
+    var p = document.getElementById('panel'); p.hidden = !p.hidden; if (!p.hidden) { S.unfold(p); S.sfx('knock'); S.buzz(12); }
+  });
+  var snd = document.getElementById('snd');
+  function label() { snd.textContent = S.soundOn ? 'Sound is on' : 'Sound is off'; }
+  label(); snd.addEventListener('click', function () { S.setSound(!S.soundOn); label(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<p align="center"><img src="docs/images/hero.png" alt="Satisfying web openings: a Claude skill" width="100%"></p>
+
+# Satisfying web openings
+
+**A Claude skill for web pages that feel good to touch.** The visitor does one small act, and the page answers at once: with weight, a short sound and, on a phone, a tap in the hand. Like the click of a well-made object.
+
+It comes out of a real build. We designed the opening of the [Mainmast Media](examples/mainmast/) site with Claude: research first, five openings to try, the client picked one, and it shipped. This repository packages everything we learned so your Claude can do the same for your site, and keep going when you ask for more.
+
+**[Try it live](https://infodhorvath-sudo.github.io/satisfying-web-openings/)** · **[Play all five openings](https://infodhorvath-sudo.github.io/satisfying-web-openings/examples/mainmast/demo.html?o=2)** · **[Install](#install)**
+
+## The five openings
+
+| 1 The landing | 2 The press | 3 The run | 4 The pull | 5 The switch |
+|:-:|:-:|:-:|:-:|:-:|
+| <img src="docs/images/o1-landing.gif" width="150" alt="The landing"> | <img src="docs/images/o2-press.gif" width="150" alt="The press"> | <img src="docs/images/o3-run.gif" width="150" alt="The run"> | <img src="docs/images/o4-pull.gif" width="150" alt="The pull"> | <img src="docs/images/o5-switch.gif" width="150" alt="The switch"> |
+| Nothing to do. The name lands with weight, then the flag clicks on. | Press the round. A ring fills. Let go and it opens into the name. | Slide along a ghost name. Each letter inks in with a rising note. | Pull the flag back on a rubber band. Harder pull, harder hit. | Flip one real switch. On iPhone, the click is felt in the hand. |
+
+The grey circle is the finger. The GIFs have no sound; [the live demo](https://infodhorvath-sudo.github.io/satisfying-web-openings/examples/mainmast/demo.html?o=2) does, after your first click.
+
+## Install
+
+**Claude Code** (plugin, two commands):
+
+```
+/plugin marketplace add infodhorvath-sudo/satisfying-web-openings
+/plugin install satisfying-openings@satisfying-web-openings
+```
+
+**Claude Code** (just the skill folder):
+
+```bash
+git clone https://github.com/infodhorvath-sudo/satisfying-web-openings
+cp -r satisfying-web-openings/skills/satisfying-openings ~/.claude/skills/
+```
+
+Use `.claude/skills/` inside a project instead of `~/.claude/skills/` to keep it to that project.
+
+**claude.ai** (and the Claude desktop app): download **`satisfying-openings.zip`** from the [latest release](https://github.com/infodhorvath-sudo/satisfying-web-openings/releases/latest), then upload it under *Settings → Capabilities → Skills*. Skills need code execution to be turned on.
+
+**Claude API / Agent SDK**: the skill is a standard `SKILL.md` folder at [`skills/satisfying-openings/`](skills/satisfying-openings/). Upload it as a custom skill, or load it from your agent's skills directory.
+
+## Then just ask
+
+The skill loads by itself when your request is about this kind of feel. Some ways to start:
+
+```
+Give my site an opening that feels satisfying. The logo is in ./public/logo.svg.
+Show me two openings for a calm, premium brand and tell me which you'd pick.
+Build The press with our name and our orange.
+Make every button and menu on the site feel physical, with soft sounds.
+Can my page vibrate on iPhone? Can it play a sound when it loads?
+Our intro feels cheap and slow. What's wrong with it?
+```
+
+Claude will ask what it needs (your logo, your visitors' phones, your tone), offer options described as *what you do, see, hear and feel*, build them into a page you can try, check them at phone and desktop width, and tell you plainly what it could not check, such as how the sounds really sound.
+
+## What's inside
+
+```
+skills/satisfying-openings/
+├── SKILL.md                         the method: rules, the five openings, the hit, sound, guards
+├── references/
+│   ├── research.md                  eight findings, with sources and how firm each one is
+│   ├── five-openings.md             each opening step by step, with timings and numbers
+│   ├── motion-recipes.md            springs, overshoot, squash, shake, ripple, handoff
+│   ├── sound-recipes.md             browser-made UI sounds: soft set, bright set, measuring
+│   ├── pitfalls.md                  what broke in real builds and how it was fixed
+│   └── case-study.md                how the Mainmast Media opening was made
+└── assets/
+    ├── satisfying-opening.js        drop-in "The press" for any brand, no dependencies
+    └── five-openings-reference.html all five openings, working, in one file
+examples/
+├── starter/                         the drop-in on a sample brand
+└── mainmast/                        the original research page and demo (case study)
+```
+
+### The drop-in, in two lines
+
+```html
+<script>window.SATISFYING_OPENING = { word: 'Acme Studio', accent: '#ff5a1f' };</script>
+<script src="satisfying-opening.js" defer></script>
+```
+
+Put `data-opening-target` on your nav logo (the name flies there at the end) and `data-opening-in` on the parts of the first screen that should rise in after it. It plays once per visit, replays with `?opening=1`, finishes by itself after 4.2 seconds, has Skip, works with Space and Enter, and shows the page at once for people who prefer reduced motion. It also gives you `SatisfyingOpening.press(el)` for buttons and `SatisfyingOpening.unfold(el)` for panels. [See it on a sample brand](https://infodhorvath-sudo.github.io/satisfying-web-openings/examples/starter/?opening=1).
+
+## The ideas behind it
+
+<img src="docs/images/anatomy.png" alt="Anatomy of one hit: squash, shake, ripple, sound and vibration start in the same frame, then a lighter second beat" width="100%">
+
+1. **Completion.** The feeling comes from something open closing exactly. The name starts incomplete and the visitor completes it.
+2. **Answer on touch-down,** never on release.
+3. **Weight.** Things arrive fast, go a little too far, settle. A harder push gets a bigger answer.
+4. **One hit is several answers at once:** squash, shake, sound, vibration, all in the same frame.
+5. **Sounds are short and soft** (30 to 150 ms), and the page works the same without them.
+6. **No sound before the first touch.** Browsers forbid it, and silent iPhones mute it.
+7. **Vibration works on Android only.** On iPhone, only a real system switch clicks in the hand.
+8. **Short, rare, leavable:** once per visit, about four seconds, a Skip link.
+
+<img src="docs/images/devices.png" alt="What a visitor can get by device: everyone sees everything; sound only after the first touch; vibration on Android, and on iPhone only through a real switch" width="100%">
+
+Sources and how firm each finding is: [`research.md`](skills/satisfying-openings/references/research.md). There are no controlled studies of satisfying web openings, so the skill marks what is platform fact and what is practitioner opinion.
+
+## Case study: Mainmast Media
+
+<img src="docs/images/case-study-research-page.png" alt="The research page made for the Mainmast Media founder: findings on the left, the openings playing in a phone frame on the right" width="100%">
+
+Mainmast Media makes music, films, books, cartoons and games, and owns every label it makes them under. Its logo has a small blue flag instead of a dot on the i, so the logo is *incomplete until the flag is on*. Every opening is a way of putting it there.
+
+The page above is the original working page Claude made for the founder: the research, a table of what each device can do, the five openings described as *you do / you see / you hear / you feel / weak point*, and a phone that plays them. The founder chose **2, The press**. It went into the brand book, the sounds were made softer ("I like the sound"), and the same feel was carried into the site's buttons and panels. The full story is in [`case-study.md`](skills/satisfying-openings/references/case-study.md), and the original pages are in [`examples/mainmast/`](examples/mainmast/) ([live](https://infodhorvath-sudo.github.io/satisfying-web-openings/examples/mainmast/)).
+
+## Honest limits
+
+- The sounds were measured (length, loudness, no clipping), not heard by Claude. You judge them by ear.
+- Built and checked in Chrome at 390 px and on desktop, with real pointer events. Not yet checked on real phones, Safari or Firefox. Android vibration and the iPhone switch click come from documentation and developer reports, not from a test on a device.
+- Browser rules on sound and vibration change. The skill tells Claude to check for newer facts when a decision depends on them.
+
+Found something on a real phone? Please [open an issue](https://github.com/infodhorvath-sudo/satisfying-web-openings/issues).
+
+## License
+
+Code and docs: [MIT](LICENSE). The Mainmast Media name and logo, and its label names, are not part of that licence; they appear only as a case study. Build on it with your own brand.

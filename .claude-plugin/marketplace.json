@@ -1,0 +1,13 @@
+{
+  "name": "satisfying-web-openings",
+  "owner": { "name": "Mainmast Media" },
+  "metadata": { "description": "Satisfying web openings: a Claude skill from the Mainmast Media site build." },
+  "plugins": [
+    {
+      "name": "satisfying-openings",
+      "source": "./",
+      "description": "Design and build web openings and micro-interactions that feel satisfying on phones and computers.",
+      "version": "1.0.0"
+    }
+  ]
+}

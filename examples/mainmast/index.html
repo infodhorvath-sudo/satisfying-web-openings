@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mainmast Media: five openings you can feel, and the research behind them</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111111;--blue:#2E6BFF;--mute:#5f5d57;--line:#d9d7d0;--soft:#f3f2ee}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:clamp(2rem,5vw,5rem);max-width:1320px;margin:0 auto;padding:clamp(1.4rem,4vw,3.5rem) clamp(1.1rem,4vw,3rem) 6rem}
+.text{max-width:44rem}
+h1{font:400 clamp(2.1rem,4.6vw,3.6rem)/1.02 "Archivo Black",Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 1.2rem}
+h2{font:600 1.65rem/1.15 Archivo,sans-serif;letter-spacing:-.01em;margin:4rem 0 1rem}
+h3{font:600 1.2rem/1.25 Archivo,sans-serif;margin:0 0 .5rem}
+p{margin:0 0 1rem}
+.lead{font-size:1.2rem;line-height:1.45}
+.mute{color:var(--mute)}
+.src{font-size:.88rem;color:var(--mute);margin:.4rem 0 0}
+ol.find{list-style:none;padding:0;margin:0;counter-reset:f}
+ol.find>li{counter-increment:f;border-top:1px solid var(--line);padding:1.15rem 0 1.2rem 2.6rem;position:relative}
+ol.find>li::before{content:counter(f);position:absolute;left:0;top:1.1rem;font:400 1.3rem/1 "Archivo Black",sans-serif;color:var(--blue)}
+ol.find p{margin:0 0 .45rem}
+ol.find .us{font-weight:500}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:.6rem 0 0}
+th,td{text-align:left;vertical-align:top;padding:.6rem .8rem .65rem 0;border-top:1px solid var(--line)}
+thead th{border-top:1px solid var(--ink);font-weight:600}
+tbody th{font-weight:600;white-space:nowrap}
+.scroll{overflow-x:auto}
+.open{border-top:1px solid var(--ink);padding:1.4rem 0 1.7rem}
+.open h3{font-size:1.45rem;display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.open h3 b{font:400 1.45rem/1 "Archivo Black",sans-serif;color:var(--blue)}
+.open dl{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:.35rem 1rem;margin:.9rem 0 1.1rem}
+.open dt{color:var(--mute)}
+.open dd{margin:0}
+.play{font:500 1rem/1 Archivo,sans-serif;border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:999px;padding:.7em 1.3em;cursor:pointer;text-decoration:none;display:inline-block}
+.play:hover{background:#1f58e6}
+.full{margin-left:1rem;font-weight:500}
+.note{background:var(--soft);border-radius:14px;padding:1.1rem 1.3rem;margin:1.4rem 0}
+.note p:last-child{margin:0}
+ul{padding-left:1.2rem;margin:0 0 1rem}
+li{margin:0 0 .4rem}
+
+/* the phone: the same page a visitor's phone would load, at a phone's width */
+.side{position:relative}
+.stick{position:sticky;top:1.2rem}
+.phone{width:410px;height:min(800px,calc(100vh - 8.5rem));border:10px solid var(--ink);border-radius:46px;overflow:hidden;background:#fff}
+.phone iframe{display:block;width:390px;height:100%;border:0}
+.cap{display:flex;align-items:center;gap:.8rem;margin:.9rem .4rem 0;max-width:402px;font-weight:500;flex-wrap:wrap}
+.cap button{font:500 .95rem/1 Archivo,sans-serif;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:.55em 1em;cursor:pointer}
+.cap button:hover{background:var(--soft)}
+.cap span{margin-right:auto}
+.capnote{max-width:402px;margin:.5rem .4rem 0;font-size:.88rem;color:var(--mute)}
+@media (max-width:1080px){.wrap{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+@media (min-width:1081px){.full{display:inline}}
+</style>
+</head>
+<body>
+<div style="background:#111;color:#fff;font:500 15px/1.45 Archivo,system-ui,sans-serif;padding:.8rem clamp(1.1rem,4vw,3rem)">Case study. This is the original working page from 3 December 2026, written for the founder of Mainmast Media while choosing the site's opening. He picked number 2, The press. <a href="https://github.com/infodhorvath-sudo/satisfying-web-openings" style="color:#fff">Get the Claude skill</a></div>
+<div class="wrap">
+<div class="text">
+
+<h1>Five openings you can feel</h1>
+<p class="lead">A satisfying opening is not a film the visitor watches. It is one small act that the page answers at once, with weight, a short sound and, on a phone, a tap in the hand. Four of the five below are built that way. The first needs no act at all, for comparison.</p>
+<p class="mute">Try them on the phone at the right, with the mouse as your finger, or open any of them full screen. Every one ends on the same first screen of the site. Sound starts with your first click, for the reason given in finding 6.</p>
+
+<h2>What the research says</h2>
+<p>I looked at how phone makers, browser makers and interface designers produce this feeling, and at what psychology says about “oddly satisfying” things. One caution first: there are no controlled studies of satisfying web openings. What follows is platform documentation, which is firm, and practitioner guidance and hypotheses, which are marked as such.</p>
+
+<ol class="find">
+<li>
+  <p><b>The feeling comes from completion: something that was open closes, exactly.</b> Writers on “oddly satisfying” videos point to the same two things again and again, a perfect fit and a finished action. Psychologists explain it with our discomfort at unfinished tasks and a “just right” sensation. These are hypotheses; nobody has studied the videos directly.</p>
+  <p class="us">For us: the name starts incomplete (no dot on the i, a ghost, a button) and the opening is the act of completing it.</p>
+  <p class="src">Sources: <a href="https://www.livescience.com/62091-oddlysatisfying-videos-satisfying.html">Live Science</a>, <a href="https://www.discovermagazine.com/why-are-oddly-satisfying-videos-sosatisfying-218">Discover Magazine</a></p>
+</li>
+<li>
+  <p><b>The answer has to begin under the finger, at once.</b> Apple's own teaching on touch interfaces starts here: a button reacts the moment it is touched, not when the finger lifts. A delay you can notice breaks the feeling that you caused what you see.</p>
+  <p class="us">For us: every opening reacts on touch-down, before anything else happens.</p>
+  <p class="src">Source: <a href="https://developer.apple.com/videos/play/wwdc2018/803/">Apple, Designing Fluid Interfaces (WWDC 2018)</a></p>
+</li>
+<li>
+  <p><b>Things should have weight: they arrive with speed, go slightly too far, and settle.</b> Movement on springs, where the bounce depends on how hard you pushed, reads as a real object. Movement that eases politely from A to B reads as a slide show.</p>
+  <p class="us">For us: the flag and the letters overshoot and settle; in The pull, a harder pull gives a harder hit.</p>
+  <p class="src">Sources: <a href="https://developer.apple.com/videos/play/wwdc2018/803/">Apple, Designing Fluid Interfaces</a>, <a href="https://every.to/p/invisible-details-of-interaction-design">Invisible Details of Interaction Design</a> (practitioner essay)</p>
+</li>
+<li>
+  <p><b>One good hit is several small answers at the same instant.</b> People who tune how a hit feels describe it as five to eight tiny responses inside about a tenth of a second: a squash, a small shake, a sound, a tap in the hand. Apple says the same from the other side: what you see, hear and feel must agree, and each tap in the hand must have a visible cause.</p>
+  <p class="us">For us: on every landing the letters dip, the sound plays and the phone taps together. No effect appears alone.</p>
+  <p class="src">Sources: <a href="https://developer.apple.com/design/human-interface-guidelines/playing-haptics">Apple, Human Interface Guidelines: Playing haptics</a>, a <a href="https://skills.sh/gamedev-skills/awesome-gamedev-agent-skills/game-feel">craft guide on impact feedback</a> (practitioner source; the figure is a rule of thumb)</p>
+</li>
+<li>
+  <p><b>Interface sounds are short, soft and never carry the meaning alone.</b> Guidance from Google and Microsoft agrees: sounds that repeat should be very short, in the middle of the hearing range, quiet, and the page must work the same with sound off. Designers' rules of thumb put a tap at 30 to 150 thousandths of a second.</p>
+  <p class="us">For us: five sounds, all made by the browser itself, measured at 35 to 173 thousandths of a second. Nothing to download, nothing to license.</p>
+  <p class="src">Sources: <a href="https://m2.material.io/design/sound/applying-sound-to-ui.html">Material Design: Applying sound to UI</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/uxguide/vis-sound">Microsoft: Sound</a>, <a href="https://www.toptal.com/designers/ux/ux-sounds-guide">Toptal</a> (practitioner)</p>
+</li>
+<li>
+  <p><b>A web page is not allowed to make a sound until the visitor touches it.</b> This is a rule of every current browser, on phones and computers. And on an iPhone with the ring switch set to silent, sound made this way is normally muted as well, although reports differ between iOS versions.</p>
+  <p class="us">For us: this decides the whole design. An opening that plays by itself is silent on a first visit. Sound is only possible as the answer to the visitor's own first touch, and it must be treated as a bonus that many phones will not play.</p>
+  <p class="src">Sources: <a href="https://groups.google.com/a/chromium.org/g/blink-dev/c/5Y1BqbGauEs">Chromium: autoplay policy for Web Audio</a>, <a href="https://bugs.webkit.org/show_bug.cgi?id=251532">WebKit bug 251532</a></p>
+</li>
+<li>
+  <p><b>A tap in the hand works on Android. On iPhone a website has exactly one way to get it.</b> Android browsers let a page vibrate the phone briefly. Safari on iPhone has never allowed it. The one exception: since iOS 17.4 the system's own on/off switch gives a small click in the hand when a finger flips it, also on a web page. Tricks that flipped such a switch by script were closed by Apple in iOS 26.5, so only a real tap on a real switch counts.</p>
+  <p class="us">For us: opening 5 is built around a real switch for this reason. The other openings tap the hand on Android only.</p>
+  <p class="src">Source: <a href="https://dev.to/wingo-ui/web-vibration-api-haptic-feedback-on-android-and-iphone-32bk">Web Vibration API: haptic feedback on Android and iPhone</a> (developer write-up; I found no statement from Apple, so this needs a test on a real iPhone)</p>
+</li>
+<li>
+  <p><b>Keep it short, keep it rare, let people leave.</b> Apple reserves sound and taps for significant moments because they turn unpleasant when overused. Guidance on opening screens says they should not hold a visitor longer than needed and should be skippable.</p>
+  <p class="us">For us: one opening per visit, never on every page. Each one finishes by itself after about four seconds if nobody touches it, has a Skip link, and is replaced by the still logo for people who have asked their device to reduce motion.</p>
+  <p class="src">Sources: <a href="https://developer.apple.com/videos/play/wwdc2021/10278/">Apple, WWDC 2021</a>, <a href="https://developer.android.com/guide/topics/ui/splash-screen">Android: Splash screens</a>, <a href="https://www.uxpin.com/studio/blog/splash-screen/">UXPin</a> (practitioner)</p>
+</li>
+</ol>
+
+<h2>What a visitor can get, by device</h2>
+<div class="scroll">
+<table>
+<thead><tr><th></th><th>Sees</th><th>Hears</th><th>Feels in the hand</th></tr></thead>
+<tbody>
+<tr><th>iPhone</th><td>Everything</td><td>After the first touch, and usually only with the ring switch on</td><td>Only the switch in opening 5</td></tr>
+<tr><th>Android phone</th><td>Everything</td><td>After the first touch, if media volume is up</td><td>A short tap in all five</td></tr>
+<tr><th>Computer</th><td>Everything</td><td>After the first click</td><td>Nothing</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mute" style="margin-top:.8rem">So sight has to do the whole job by itself. Sound and touch make it better where they exist.</p>
+
+<h2>The five</h2>
+
+<section class="open" id="o1">
+  <h3><b>1</b> The landing</h3>
+  <p>Nothing to do. The name comes down with weight and the page takes the hit. A beat later the flag clicks onto the i. Two beats, heavy then light.</p>
+  <dl>
+    <dt>You do</dt><dd>Nothing.</dd>
+    <dt>You see</dt><dd>The name lands, squashes a little, the page shakes by a few pixels; the flag drops on.</dd>
+    <dt>You hear</dt><dd>A low thud, then a small high click. Not on a first visit (finding 6).</dd>
+    <dt>You feel</dt><dd>Nothing on a first visit, for the same reason.</dd>
+    <dt>Built on</dt><dd>Findings 3 and 4.</dd>
+    <dt>Weak point</dt><dd>It is the only one that cannot have sound or touch for a new visitor. It is here as the honest baseline.</dd>
+  </dl>
+  <button class="play" data-o="1" data-name="The landing">Play on the phone</button><a class="full" href="demo.html?o=1">Open full screen</a>
+</section>
+
+<section class="open" id="o2">
+  <h3><b>2</b> The press</h3>
+  <p>The black round with the m is a button. Press it and it gives under your finger while a blue ring fills. Let go and it pops open into the full name, and the flag jumps from the m to the i.</p>
+  <dl>
+    <dt>You do</dt><dd>Press, hold a moment, let go. A plain tap works too.</dd>
+    <dt>You see</dt><dd>The round sinks, the ring fills, the round pops and opens.</dd>
+    <dt>You hear</dt><dd>A small tick on the way down, a soft knock on release, a click when the flag lands.</dd>
+    <dt>You feel</dt><dd>On Android, a tap down and a tap on release.</dd>
+    <dt>Built on</dt><dd>Findings 1, 2 and 4. It uses the black round you chose.</dd>
+    <dt>Weak point</dt><dd>On iPhone there is no tap in the hand.</dd>
+  </dl>
+  <button class="play" data-o="2" data-name="The press">Play on the phone</button><a class="full" href="demo.html?o=2">Open full screen</a>
+</section>
+
+<section class="open" id="o3">
+  <h3><b>3</b> The run</h3>
+  <p>The name is there as a pale ghost. Run a finger along it, or just move the pointer across, and every letter clicks into ink with its own note, low to high. The flag closes the run.</p>
+  <dl>
+    <dt>You do</dt><dd>Slide across the name, in either direction, at any speed.</dd>
+    <dt>You see</dt><dd>Each letter hops and turns black exactly as you pass it.</dd>
+    <dt>You hear</dt><dd>Thirteen rising notes, like a stick along a fence, then a knock.</dd>
+    <dt>You feel</dt><dd>On Android, a tiny tap for each letter.</dd>
+    <dt>Built on</dt><dd>Findings 1 and 2: many small completions, each caused by you.</dd>
+    <dt>Weak point</dt><dd>It leans on sound more than the others, so it loses most on a silent phone. It is also the longest.</dd>
+  </dl>
+  <button class="play" data-o="3" data-name="The run">Play on the phone</button><a class="full" href="demo.html?o=3">Open full screen</a>
+</section>
+
+<section class="open" id="o4">
+  <h3><b>4</b> The pull</h3>
+  <p>The flag sits on a rubber band. Drag anywhere on the screen to pull it back; it resists more the further you go. Let go and it snaps home, overshoots, and the whole name takes the hit.</p>
+  <dl>
+    <dt>You do</dt><dd>Pull back and let go.</dd>
+    <dt>You see</dt><dd>The band stretching and thinning, then the snap; a harder pull shakes the name harder.</dd>
+    <dt>You hear</dt><dd>Ticks that climb as the band tightens, then a knock.</dd>
+    <dt>You feel</dt><dd>On Android, a tap for each notch and a stronger one on the hit.</dd>
+    <dt>Built on</dt><dd>Finding 3: tension and release, with the result matching your effort.</dd>
+    <dt>Weak point</dt><dd>It is the most playful of the five and needs a short hint to be understood.</dd>
+  </dl>
+  <button class="play" data-o="4" data-name="The pull">Play on the phone</button><a class="full" href="demo.html?o=4">Open full screen</a>
+</section>
+
+<section class="open" id="o5">
+  <h3><b>5</b> The switch</h3>
+  <p>The name is switched off: pale, no flag. Under it is one switch. Flip it and the name turns on from the i outwards, and the flag opens.</p>
+  <dl>
+    <dt>You do</dt><dd>One tap.</dd>
+    <dt>You see</dt><dd>The knob slides over with a small bounce, the switch turns blue, the letters turn black one after another.</dd>
+    <dt>You hear</dt><dd>A two-part switch click.</dd>
+    <dt>You feel</dt><dd>On iPhone, the system's own click in the hand, if finding 7 holds on a real phone. On Android, a short tap.</dd>
+    <dt>Built on</dt><dd>Findings 1 and 7. Everybody already knows what a switch does.</dd>
+    <dt>Weak point</dt><dd>It adds an object that is not part of the logo. And the iPhone click is the one claim here I could not test.</dd>
+  </dl>
+  <button class="play" data-o="5" data-name="The switch">Play on the phone</button><a class="full" href="demo.html?o=5">Open full screen</a>
+</section>
+
+<h2>My pick</h2>
+<p><b>2, The press,</b> for the company site. It is made only from your logo, a tap is enough, it feels the same on a phone and on a computer, and it still reads well with no sound at all. If the click in the hand on iPhone matters most to you, the second choice is <b>5, The switch</b>.</p>
+<div class="note">
+  <p><b>The price of all four touch openings:</b> they put one small act between the visitor and the page. That is why each finishes by itself after about four seconds and has a Skip link. If that price is too high, the answer is opening 1, or one of the three silent openings you kept last time.</p>
+</div>
+
+<h2>What I could not check</h2>
+<ul>
+  <li>I have no ears. The sounds are measured (length, loudness, no distortion) but not listened to. You have to judge them.</li>
+  <li>No real phone was used. The phone at the right is the same page at a phone's width, driven by a mouse. The tap in the hand on Android and the switch click on iPhone are untested.</li>
+  <li>Only Chrome on this Mac. Safari, Firefox and slow phones are untested.</li>
+</ul>
+<p>To try them on your own phone, the preview has to be opened to your home Wi-Fi for a short time. That is your decision, so I have not done it.</p>
+
+</div>
+
+<aside class="side" aria-label="Phone preview">
+  <div class="stick">
+    <div class="phone"><iframe id="ph" title="Opening on a phone" src="demo.html?embed=1&amp;o=2"></iframe></div>
+    <div class="cap"><span id="capname">2 The press</span><button type="button" id="again">Play again</button></div>
+    <p class="capnote">Click inside the phone to act as a finger. Sound starts with your first click there.</p>
+  </div>
+</aside>
+</div>
+
+<script>
+(function(){
+  var ph = document.getElementById('ph'), cap = document.getElementById('capname'), cur = '2';
+  function show(o, name){ cur = o; cap.textContent = o + ' ' + name; try { ph.contentWindow.postMessage({play:o}, '*'); } catch (e) { ph.src = 'demo.html?embed=1&o=' + o; } }
+  [].forEach.call(document.querySelectorAll('.play'), function(b){
+    b.addEventListener('click', function(){
+      if (getComputedStyle(document.querySelector('.side')).display === 'none'){ location.href = 'demo.html?o=' + b.dataset.o; return; }
+      show(b.dataset.o, b.dataset.name);
+    });
+  });
+  document.getElementById('again').addEventListener('click', function(){ ph.contentWindow.postMessage({play:cur}, '*'); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satisfying web openings: a Claude skill</title>
+<meta name="description" content="A Claude skill for web page openings that feel satisfying: one small act, a hit you can see, hear and feel. From the Mainmast Media site build.">
+<meta property="og:title" content="Satisfying web openings: a Claude skill">
+<meta property="og:description" content="One small act, a hit you can see, hear and feel. Research, five openings, a drop-in starter.">
+<meta property="og:image" content="https://infodhorvath-sudo.github.io/satisfying-web-openings/docs/images/hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#111;--blue:#2E6BFF;--mute:#5f5d57;--line:#d9d7d0;--soft:#f3f2ee}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 Archivo,system-ui,sans-serif}
+  a{color:inherit;text-underline-offset:.2em}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:22px clamp(20px,5vw,72px)}
+  .logo{font:400 22px/1 "Archivo Black",sans-serif;letter-spacing:-.01em;text-decoration:none}
+  header nav{display:flex;gap:clamp(14px,3vw,30px);font-weight:500}
+  header nav a{text-decoration:none}
+  main{padding:clamp(40px,11vh,130px) clamp(20px,5vw,72px) 64px;max-width:1180px}
+  h1{font:400 clamp(2.3rem,6.4vw,5.2rem)/1 "Archivo Black",sans-serif;letter-spacing:-.025em;margin:0 0 .45em;max-width:14ch}
+  .lead{font-size:clamp(1.1rem,1.6vw,1.35rem);max-width:40rem;color:#2a2925;margin:0 0 2rem}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{font:500 17px/1 Archivo,sans-serif;border:1.5px solid var(--ink);border-radius:999px;padding:15px 24px;text-decoration:none;display:inline-block;background:#fff;color:var(--ink);cursor:pointer}
+  .btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+  section{padding:0 clamp(20px,5vw,72px);max-width:1180px}
+  h2{font:600 1.6rem/1.15 Archivo,sans-serif;margin:4.5rem 0 1.2rem;letter-spacing:-.01em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{border-top:1.5px solid var(--ink);padding:1rem 0 0}
+  .card b{font:400 1.25rem/1 "Archivo Black",sans-serif;color:var(--blue);margin-right:.35rem}
+  .card h3{margin:0 0 .4rem;font:600 1.15rem/1.25 Archivo,sans-serif}
+  .card p{margin:0 0 .6rem;color:var(--mute)}
+  pre{background:var(--soft);border-radius:14px;padding:1rem 1.2rem;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,monospace;margin:0 0 1rem}
+  .muted{color:var(--mute)}
+  footer{padding:4rem clamp(20px,5vw,72px) 3rem;color:var(--mute);font-size:15px}
+  @media (max-width:520px){header nav a:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./" data-opening-target>satisfying</a>
+  <nav><a href="examples/mainmast/">Case study</a><a href="examples/starter/?opening=1">Starter</a><a href="https://github.com/infodhorvath-sudo/satisfying-web-openings">GitHub</a></nav>
+</header>
+<main>
+  <h1 data-opening-in>Openings you can feel.</h1>
+  <p class="lead" data-opening-in>A Claude skill for web pages that answer the first touch with weight, a short sound and, on a phone, a tap in the hand. You just pressed one. Install it, then ask your Claude for an opening that fits your brand.</p>
+  <div class="row" data-opening-in>
+    <a class="btn blue" href="https://github.com/infodhorvath-sudo/satisfying-web-openings#install">Install the skill</a>
+    <a class="btn" href="examples/mainmast/demo.html?o=2">Try all five openings</a>
+    <a class="btn" href="?opening=1">Press it again</a>
+  </div>
+</main>
+
+<section>
+  <h2>The five openings</h2>
+  <div class="grid">
+    <div class="card"><h3><b>1</b>The landing</h3><p>Nothing to do. The name lands with weight, then the accent clicks on.</p><a href="examples/mainmast/demo.html?o=1">Play</a></div>
+    <div class="card"><h3><b>2</b>The press</h3><p>Press a round; a ring fills; release and it opens into the name.</p><a href="examples/mainmast/demo.html?o=2">Play</a></div>
+    <div class="card"><h3><b>3</b>The run</h3><p>Slide along a ghost name; each letter inks in with a rising note.</p><a href="examples/mainmast/demo.html?o=3">Play</a></div>
+    <div class="card"><h3><b>4</b>The pull</h3><p>Pull the flag back on a rubber band. Harder pull, harder hit.</p><a href="examples/mainmast/demo.html?o=4">Play</a></div>
+    <div class="card"><h3><b>5</b>The switch</h3><p>Flip one real switch. On iPhone, the click is felt in the hand.</p><a href="examples/mainmast/demo.html?o=5">Play</a></div>
+  </div>
+
+  <h2>Install</h2>
+  <p>In Claude Code:</p>
+<pre>/plugin marketplace add infodhorvath-sudo/satisfying-web-openings
+/plugin install satisfying-openings@satisfying-web-openings</pre>
+  <p class="muted">On claude.ai: download <a href="https://github.com/infodhorvath-sudo/satisfying-web-openings/releases/latest">satisfying-openings.zip</a> and upload it under Settings, Capabilities, Skills. More ways in the <a href="https://github.com/infodhorvath-sudo/satisfying-web-openings#install">README</a>.</p>
+
+  <h2>Then ask</h2>
+<pre>Give my site an opening that feels satisfying. My logo is in ./public/logo.svg.
+Which of the five openings fits a calm, premium brand? Show me two.
+Make my buttons and menus feel physical, with soft sounds.
+Can my page vibrate on iPhone?</pre>
+</section>
+
+<footer>Made while building the Mainmast Media site with Claude, December 2026. Code under MIT. <a href="https://github.com/infodhorvath-sudo/satisfying-web-openings">Source</a>.</footer>
+
+<script>window.SATISFYING_OPENING = { word: 'satisfying', mark: 's', ink: '#111111', accent: '#2E6BFF', font: '"Archivo Black", sans-serif', weight: 400, key: 'swo-home' };</script>
+<script src="skills/satisfying-openings/assets/satisfying-opening.js"></script>
+<script>document.querySelectorAll('.btn').forEach(function (b) { window.SatisfyingOpening.press(b); });</script>
+</body>
+</html>

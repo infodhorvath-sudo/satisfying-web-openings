@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#111;--blue:#2E6BFF;--mute:#6b6960;--line:#dedcd5;--soft:#f3f2ee}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.4 Archivo,sans-serif}
+  .card{display:none;width:1280px;overflow:hidden;background:#fff;position:relative}
+  .card.on{display:block}
+  .flag{display:inline-block;width:0;height:0;border-top:.32em solid transparent;border-bottom:.32em solid transparent;border-left:.54em solid var(--blue);vertical-align:.5em;margin-left:.06em}
+
+  /* hero 1280 x 640 */
+  #hero{height:640px;padding:64px 64px 0}
+  #hero .kicker{font:600 18px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:0 0 18px}
+  #hero h1{font:400 76px/.95 "Archivo Black",sans-serif;letter-spacing:-.03em;margin:0;max-width:7.5em}
+  #hero .sub{font-size:22px;color:#2b2a26;margin:22px 0 0;max-width:27em}
+  #hero .phones{position:absolute;right:56px;top:56px;display:flex;gap:18px;align-items:flex-start}
+  #hero .ph{width:150px;height:246px;border:6px solid var(--ink);border-radius:26px;overflow:hidden;background:#fff;position:relative}
+  #hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+  #hero .ph:nth-child(2){margin-top:44px}
+  #hero .ph:nth-child(3){margin-top:88px}
+  #hero .names{position:absolute;right:56px;top:418px;display:flex;gap:18px;font:500 16px/1.2 Archivo,sans-serif}
+  #hero .names span{width:150px;text-align:center}
+  #hero .names span:nth-child(2){margin-top:44px}
+  #hero .names span:nth-child(3){margin-top:88px}
+  #hero .names b{color:var(--blue);font-family:"Archivo Black";font-weight:400;margin-right:4px}
+  #hero .foot{position:absolute;left:64px;bottom:44px;display:flex;gap:28px;font:500 17px/1 Archivo,sans-serif;color:var(--mute)}
+  #hero .foot i{font-style:normal;color:var(--ink)}
+
+  /* anatomy of a hit 1280 x 560 */
+  #anatomy{padding:56px 64px 48px}
+  h2{font:400 44px/1 "Archivo Black",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+  .lede{color:var(--mute);font-size:20px;margin:0 0 34px}
+  .tl{position:relative;margin-left:190px;height:316px}
+  .tl .axis{position:absolute;left:0;right:0;bottom:0;border-top:1.5px solid var(--ink)}
+  .tl .tick{position:absolute;bottom:-28px;font:500 14px/1 Archivo,sans-serif;color:var(--mute);transform:translateX(-50%)}
+  .tl .zero{position:absolute;top:-8px;bottom:0;left:0;border-left:2px dashed var(--blue)}
+  .tl .zero span{position:absolute;top:-24px;left:8px;font:600 14px/1 Archivo,sans-serif;color:var(--blue);white-space:nowrap}
+  .lane{position:absolute;left:0;right:0;height:34px}
+  .lane .lab{position:absolute;right:calc(100% + 20px);top:6px;font:600 18px/1 Archivo,sans-serif;white-space:nowrap}
+  .lane .bar{position:absolute;top:4px;height:26px;border-radius:13px;background:var(--ink);color:#fff;font:500 13px/26px Archivo,sans-serif;padding:0 10px;white-space:nowrap;overflow:hidden}
+  .lane .bar.b{background:var(--blue)}
+  .lane .bar.g{background:#c9c6bd;color:var(--ink)}
+
+  /* devices 1280 x 520 */
+  #devices{padding:56px 64px 52px}
+  table{border-collapse:collapse;width:100%;font-size:21px}
+  th,td{text-align:left;padding:18px 18px 18px 0;border-top:1.5px solid var(--line);vertical-align:top}
+  thead th{border-top:0;font:600 16px/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);padding-bottom:12px}
+  tbody th{font:400 24px/1.1 "Archivo Black",sans-serif;width:210px}
+  td .y{color:var(--blue);font-weight:600}
+  td .n{color:var(--mute)}
+  .note{margin:26px 0 0;font:600 22px/1.3 Archivo,sans-serif}
+  .note span{background:linear-gradient(transparent 62%,#dbe6ff 62%)}
+</style>
+</head>
+<body>
+
+<div class="card" id="hero">
+  <p class="kicker">A Claude skill</p>
+  <h1>Satisfying web openings<span class="flag"></span></h1>
+  <p class="sub">One small act, answered at once with weight, a short sound and a tap in the hand. Research, five openings, a drop-in starter, and the real build behind them.</p>
+  <div class="phones"><div class="ph"><img data-f="p1"></div><div class="ph"><img data-f="p2"></div><div class="ph"><img data-f="p3"></div></div>
+  <div class="names"><span><b>2</b>The press</span><span><b>4</b>The pull</span><span><b>5</b>The switch</span></div>
+  <div class="foot"><i>Claude Code</i><i>claude.ai</i><span>Web Audio</span><span>Web Animations</span><span>No dependencies</span><span>MIT</span></div>
+</div>
+
+<div class="card" id="anatomy">
+  <h2>Anatomy of one hit</h2>
+  <p class="lede">Several small answers start in the same frame. None appears alone. Then a lighter second beat.</p>
+  <div class="tl">
+    <div class="zero"><span>finger lands / impact</span></div>
+    <div class="lane" style="top:6px"><span class="lab">Squash</span><span class="bar" style="left:0;width:38%">scale 1.05, .9 → .985, 1.03 → 1</span></div>
+    <div class="lane" style="top:46px"><span class="lab">Shake</span><span class="bar" style="left:0;width:30%">3 to 9 px, decaying</span></div>
+    <div class="lane" style="top:86px"><span class="lab">Ripple</span><span class="bar" style="left:0;width:38%">letters dip, 26 ms apart</span></div>
+    <div class="lane" style="top:126px"><span class="lab">Sound</span><span class="bar b" style="left:0;width:20%">knock 200 ms</span></div>
+    <div class="lane" style="top:166px"><span class="lab">Vibration</span><span class="bar b" style="left:0;width:2.2%"></span><span style="position:absolute;left:3%;top:9px;font:500 14px/1 Archivo;color:var(--mute)">16 ms (Android)</span></div>
+    <div class="lane" style="top:206px"><span class="lab">Flash</span><span class="bar g" style="left:0;width:45%">background a shade darker, back</span></div>
+    <div class="lane" style="top:252px"><span class="lab" style="color:var(--blue)">Second beat</span><span class="bar b" style="left:47%;width:24%">accent clicks on: tick + flutter</span></div>
+    <div class="axis"></div>
+    <span class="tick" style="left:0">0</span><span class="tick" style="left:10%">100</span><span class="tick" style="left:20%">200</span><span class="tick" style="left:30%">300</span><span class="tick" style="left:40%">400</span><span class="tick" style="left:50%">500</span><span class="tick" style="left:60%">600</span><span class="tick" style="left:70%">700</span><span class="tick" style="left:80%">800</span><span class="tick" style="left:90%">900 ms</span>
+  </div>
+</div>
+
+<div class="card" id="devices">
+  <h2>What a visitor can get</h2>
+  <p class="lede">Browsers allow no sound before the first touch. Only Android lets a page vibrate.</p>
+  <table>
+    <thead><tr><th></th><th>Sees</th><th>Hears</th><th>Feels in the hand</th></tr></thead>
+    <tbody>
+      <tr><th>iPhone</th><td><span class="y">Everything</span></td><td>After the first touch, usually only with the ring switch on</td><td>Only a real system switch <span class="n">(iOS 17.4+)</span></td></tr>
+      <tr><th>Android</th><td><span class="y">Everything</span></td><td>After the first touch, if media volume is up</td><td><span class="y">Short vibrations</span></td></tr>
+      <tr><th>Computer</th><td><span class="y">Everything</span></td><td>After the first click</td><td><span class="n">Nothing</span></td></tr>
+    </tbody>
+  </table>
+  <p class="note"><span>So sight must do the whole job alone. Sound and touch are bonuses.</span></p>
+</div>
+
+<script>
+  var q = new URLSearchParams(location.search), c = document.getElementById(q.get('card') || 'hero'); c.classList.add('on');
+  document.querySelectorAll('img[data-f]').forEach(function (i) { var v = q.get(i.dataset.f); if (v) i.src = v; });
+</script>
+</body>
+</html>
