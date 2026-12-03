@@ -14,18 +14,16 @@
   /* hero 1280 x 640 */
   #hero{height:640px;padding:64px 64px 0}
   #hero .kicker{font:600 18px/1 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:0 0 18px}
-  #hero h1{font:400 76px/.95 "Archivo Black",sans-serif;letter-spacing:-.03em;margin:0;max-width:7.5em}
-  #hero .sub{font-size:22px;color:#2b2a26;margin:22px 0 0;max-width:27em}
-  #hero .phones{position:absolute;right:56px;top:56px;display:flex;gap:18px;align-items:flex-start}
-  #hero .ph{width:150px;height:246px;border:6px solid var(--ink);border-radius:26px;overflow:hidden;background:#fff;position:relative}
-  #hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
-  #hero .ph:nth-child(2){margin-top:44px}
-  #hero .ph:nth-child(3){margin-top:88px}
-  #hero .names{position:absolute;right:56px;top:418px;display:flex;gap:18px;font:500 16px/1.2 Archivo,sans-serif}
-  #hero .names span{width:150px;text-align:center}
-  #hero .names span:nth-child(2){margin-top:44px}
-  #hero .names span:nth-child(3){margin-top:88px}
-  #hero .names b{color:var(--blue);font-family:"Archivo Black";font-weight:400;margin-right:4px}
+  #hero h1{font:400 66px/.98 "Archivo Black",sans-serif;letter-spacing:-.03em;margin:0}
+  #hero .sub{font-size:21px;color:#2b2a26;margin:26px 0 0;max-width:24em}
+  #hero .phones{position:absolute;right:56px;top:64px;display:flex;gap:22px;align-items:flex-start}
+  #hero figure{margin:0;width:180px}
+  #hero .ph{width:180px;height:296px;border:6px solid var(--ink);border-radius:28px;overflow:hidden;background:#fff}
+  #hero .ph img{width:100%;height:100%;object-fit:cover;display:block;}
+  #hero figure:nth-child(2){margin-top:52px}
+  #hero figure:nth-child(3){margin-top:104px}
+  #hero figcaption{margin-top:14px;text-align:center;font:500 17px/1.2 Archivo,sans-serif}
+  #hero figcaption b{color:var(--blue);font-family:"Archivo Black";font-weight:400;margin-right:5px}
   #hero .foot{position:absolute;left:64px;bottom:44px;display:flex;gap:28px;font:500 17px/1 Archivo,sans-serif;color:var(--mute)}
   #hero .foot i{font-style:normal;color:var(--ink)}
 
@@ -60,10 +58,13 @@
 
 <div class="card" id="hero">
   <p class="kicker">A Claude skill</p>
-  <h1>Satisfying web openings<span class="flag"></span></h1>
+  <h1>Satisfying<br><span style="white-space:nowrap">web openings<span class="flag"></span></span></h1>
   <p class="sub">One small act, answered at once with weight, a short sound and a tap in the hand. Research, five openings, a drop-in starter, and the real build behind them.</p>
-  <div class="phones"><div class="ph"><img data-f="p1"></div><div class="ph"><img data-f="p2"></div><div class="ph"><img data-f="p3"></div></div>
-  <div class="names"><span><b>2</b>The press</span><span><b>4</b>The pull</span><span><b>5</b>The switch</span></div>
+  <div class="phones">
+    <figure><div class="ph"><img data-f="p1"></div><figcaption><b>1</b>Press and hold</figcaption></figure>
+    <figure><div class="ph"><img data-f="p2"></div><figcaption><b>2</b>Let go</figcaption></figure>
+    <figure><div class="ph"><img data-f="p3"></div><figcaption><b>3</b>It opens</figcaption></figure>
+  </div>
   <div class="foot"><i>Claude Code</i><i>claude.ai</i><span>Web Audio</span><span>Web Animations</span><span>No dependencies</span><span>MIT</span></div>
 </div>
 

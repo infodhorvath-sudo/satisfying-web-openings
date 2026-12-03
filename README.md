@@ -115,6 +115,8 @@ examples/
 <script src="satisfying-opening.js" defer></script>
 ```
 
+<img src="docs/images/starter.gif" width="220" align="right" alt="The drop-in on a sample brand: press the round, it opens into Acme Studio and flies to the nav">
+
 Put `data-opening-target` on your nav logo (the name flies there at the end) and `data-opening-in` on the parts of the first screen that should rise in after it. It plays once per visit, replays with `?opening=1`, finishes by itself after 4.2 seconds, has Skip, works with Space and Enter, and shows the page at once for people who prefer reduced motion. It also gives you `SatisfyingOpening.press(el)` for buttons and `SatisfyingOpening.unfold(el)` for panels. [See it on a sample brand](https://infodhorvath-sudo.github.io/satisfying-web-openings/examples/starter/?opening=1).
 
 ## The ideas behind it
@@ -140,7 +142,9 @@ Sources and how firm each finding is: [`research.md`](skills/satisfying-openings
 
 Mainmast Media makes music, films, books, cartoons and games, and owns every label it makes them under. Its logo has a small blue flag instead of a dot on the i, so the logo is *incomplete until the flag is on*. Every opening is a way of putting it there.
 
-The page above is the original working page Claude made for the founder: the research, a table of what each device can do, the five openings described as *you do / you see / you hear / you feel / weak point*, and a phone that plays them. The founder chose **2, The press**. It went into the brand book, the sounds were made softer ("I like the sound"), and the same feel was carried into the site's buttons and panels. The full story is in [`case-study.md`](skills/satisfying-openings/references/case-study.md), and the original pages are in [`examples/mainmast/`](examples/mainmast/) ([live](https://infodhorvath-sudo.github.io/satisfying-web-openings/examples/mainmast/)).
+The page above is the original working page Claude made for the founder: the research, a table of what each device can do, the five openings described as *you do / you see / you hear / you feel / weak point*, and a phone that plays them. The founder chose **2, The press**. It went into the brand book, the sounds were made softer ("I like the sound"), and the same feel was carried into the site's buttons and panels. <img src="docs/images/case-study-brand-book.png" alt="The Mainmast Media brand book: the opening went into its Motion and Sound and touch sections" width="100%">
+
+The full story is in [`case-study.md`](skills/satisfying-openings/references/case-study.md), and the original pages are in [`examples/mainmast/`](examples/mainmast/) ([live](https://infodhorvath-sudo.github.io/satisfying-web-openings/examples/mainmast/)).
 
 ## Honest limits
 
