@@ -54,11 +54,13 @@ Sources: [Chromium: autoplay policy for Web Audio](https://groups.google.com/a/c
 
 ## 7. A tap in the hand works on Android; on iPhone a website has exactly one way to get it
 
-Android browsers let a page vibrate the phone briefly (`navigator.vibrate`). Safari on iPhone has never allowed it. The one exception: since iOS 17.4 the system's own switch (`<input type="checkbox" switch>`) gives a small click in the hand when a finger flips it, also on a web page. Tricks that flipped such a switch by script were closed in iOS 26.5, so only a real tap on a real switch counts.
+Android browsers let a page vibrate the phone briefly (`navigator.vibrate`). Safari on iPhone has never allowed it. The one exception: since iOS 17.4 the system's own switch (`<input type="checkbox" switch>`) gives a small click in the hand when it is flipped, also on a web page. A developer write-up said that flipping such a switch by script was closed in iOS 26.5.
 
-**Apply:** The switch is built around a real switch for this reason. The other openings tap the hand on Android only.
+**What a real phone showed (December 2026, iPhone 17 Pro Max):** a hidden switch created by the page and clicked through its label as the finger lifts *did* give the tap. One flip reads as a light tap, two flips 110 ms apart as a stronger one. This contradicts the write-up, or the closing does not cover this path. Either way it is undocumented and may change.
 
-Source: [Web Vibration API: haptic feedback on Android and iPhone](https://dev.to/wingo-ui/web-vibration-api-haptic-feedback-on-android-and-iphone-32bk) (developer write-up; no statement from Apple was found, so this needs a test on a real iPhone)
+**Apply:** on Android vibrate at touch-down; on iPhone flip the hidden switch on `click` so the tap lands with the sound (`SatisfyingSounds.buzz()`). The switch opening uses a visible real switch, the safest form of the same thing.
+
+Source: [Web Vibration API: haptic feedback on Android and iPhone](https://dev.to/wingo-ui/web-vibration-api-haptic-feedback-on-android-and-iphone-32bk) (developer write-up; no statement from Apple was found), plus the client's own phone test
 
 ## 8. Keep it short, keep it rare, let people leave
 
@@ -68,11 +70,19 @@ Apple reserves sound and taps for significant moments because they turn unpleasa
 
 Sources: [Apple, WWDC 2021](https://developer.apple.com/videos/play/wwdc2021/10278/), [Android: Splash screens](https://developer.android.com/guide/topics/ui/splash-screen), [UXPin](https://www.uxpin.com/studio/blog/splash-screen/) (practitioner)
 
+## 9. What makes a small sound pleasant: quiet first, then not sharp
+
+Added after two rounds of sounds were rejected on a real phone. A listening study of 129 sounds found annoyance is predicted first by loudness, then by sharpness (high-frequency energy); roughness and tonality add little. Classic psychoacoustics (Fastl and Zwicker) agrees: sensory pleasantness falls as sharpness and roughness rise. A 100-person study of 30 device sounds ties how a UI sound feels to its attack time, release time, spectral centre and pitch (only the abstract was read). Material Design adds: the more often a sound plays, the shorter and subtler it must be.
+
+**Apply:** frequent touch sounds are quiet pure tones with a soft start and a short tail, nothing bright, nothing under 300 Hz (phone speakers), only consonant steps, rising to open and falling to close. Keep one fuller sound for the one big moment. Details and recipes: `sound-recipes.md`.
+
+Sources: [annoyance study, PMC7536169](https://pmc.ncbi.nlm.nih.gov/articles/PMC7536169/), *Human Behavior and Emerging Technologies* DOI 10.1155/hbe2/5925146 (abstract only), [Material Design: Applying sound to UI](https://m2.material.io/design/sound/applying-sound-to-ui.html). No study was found on click or "thock" preference itself.
+
 ## Device table
 
 | | Sees | Hears | Feels in the hand |
 |---|---|---|---|
-| iPhone | everything | after the first touch, usually only with the ring switch on | only a real system switch |
+| iPhone | everything | after the first touch, only with the ring switch on | the system switch tap (undocumented; felt on a real phone) |
 | Android phone | everything | after the first touch, if media volume is up | short vibrations |
 | Computer | everything | after the first click | nothing |
 
@@ -80,4 +90,4 @@ Sight has to do the whole job by itself. Sound and touch make it better where th
 
 ## Before relying on platform facts
 
-Browser and iOS behaviour changes. If a decision hangs on rule 6 or 7 and you can search the web, check for newer statements first, and tell the person the date of what you found.
+Browser and iOS behaviour changes. If a decision hangs on finding 6 or 7 and you can search the web, check for newer statements first, and tell the person the date of what you found.

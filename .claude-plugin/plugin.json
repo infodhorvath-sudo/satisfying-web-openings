@@ -1,6 +1,6 @@
 {
   "name": "satisfying-openings",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A Claude skill for web page openings and micro-interactions that feel satisfying: one small act, a hit you can see, hear and feel, springs, browser-made sounds, web haptics, and every guard (autoplay, silent iPhones, reduced motion, skip, once per visit).",
   "author": { "name": "Mainmast Media" },
   "homepage": "https://github.com/infodhorvath-sudo/satisfying-web-openings",

@@ -36,7 +36,15 @@ The opening went into the brand book's motion section, with the rules that came 
 
 ## 6. Softer sounds
 
-The first sounds were bright (triangle waves, sharp noise transients). They were redone as the soft recipe: pure sine tones that fall slightly, a slow 12 ms start, nothing above 2.6 kHz. The founder's verdict: "I like the sound." Both sets are in `sound-recipes.md`; the soft one is the default.
+The first sounds were bright (triangle waves, sharp noise transients). They were redone as the soft "wood" recipe: pure sine tones that fall slightly, a slow 12 ms start, nothing above 2.6 kHz. The founder's verdict: "I like the sound."
+
+## 6b. The real phone
+
+That evening the site was opened on the founder's iPhone 17 Pro Max. First: "I don't hear anything. I don't feel it." Two bugs (sounds dropped before the audio engine woke; vibration that iPhones do not have), fixed the same hour. Then: it works, "but not quite crisp, something is missing": the low knock was below what a phone speaker can play, so on phones the sounds moved an octave up.
+
+He then asked to hear other touch sounds. Two rounds of sets modelled on objects were rejected ("not so loud and more intuitive and satisfying"). The third round began with research into why sounds annoy, and produced four quiet pure-tone sets. His answer: "Now we're talking… the opening we should leave as it is, I like the sensation, but once you're inside the web, we should go glide."
+
+So the site has two sizes of sound: **wood** for the opening, **glide** (rising to open, falling to close) for everything inside. All sets are in `assets/satisfying-sounds.js`.
 
 ## 7. The feel spreads through the site
 
@@ -48,4 +56,4 @@ On the finished site the opening plays once per visit (`sessionStorage`, `?openi
 - Describe options as felt experiences, with a recommendation and each option's weak point.
 - Build all options into one page the person can play with.
 - Check everything you can (390 px and wide, real pointer events, no errors, no overflow) and list what you could not.
-- Let the person's ears and phone be the final test.
+- Let the person's ears and phone be the final test. Three rounds of sound were decided in minutes each on a real phone; none could have been decided on paper.

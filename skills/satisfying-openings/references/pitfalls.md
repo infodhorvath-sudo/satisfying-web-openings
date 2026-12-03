@@ -38,6 +38,23 @@ Sections marked **Seen** were real defects found while building the Mainmast Med
 **Seen:** an idle progress ring with `stroke-linecap: round` and full `stroke-dashoffset` still drew a blue dot at its start.
 **Fix:** hide the ring (`opacity: 0` or `display: none`) until the press starts, or use a butt cap while empty.
 
+## No sound at all on an iPhone
+
+**Seen:** on the client's iPhone 17 Pro Max the finished site was silent and gave no tap in the hand.
+**Why:** (1) every sound was dropped if the audio engine was not yet running, which on iOS is every first touch; there was no `touchend` in the unlock events. (2) The page used only `navigator.vibrate`, which no iPhone has.
+**Fix:** when the context is not running, call `resume()` and play when its promise resolves; unlock on `touchend` too. For touch, flip a hidden system switch as the finger lifts. Both are in `assets/satisfying-sounds.js`.
+
+## Sounds that are "not quite crisp" on a phone
+
+**Seen:** the knock (165 to 88 Hz) was almost inaudible on the phone speaker: "something is missing".
+**Why:** a phone speaker cannot reproduce notes that low.
+**Fix:** on touch devices (`matchMedia('(pointer:coarse)')`) shift the big sounds about an octave up and raise the level; build small sounds above 300 Hz from the start.
+
+## Sound sets chosen by description
+
+**Seen:** two rounds of sets modelled on objects (glass, water drop, marimba; then felt, paper, pebble, cork) were all rejected by ear.
+**Fix:** start from what is known about annoyance (loudness, then sharpness), build quiet pure-tone sets, and put a chooser on the real page so the person decides by listening on their own phone.
+
 ## Sound that works for you and not for visitors
 
 **Problem:** sounds play in a dev browser launched with autoplay flags, or after you already clicked the page, so a first-visit silence is easy to miss.

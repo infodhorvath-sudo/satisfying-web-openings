@@ -29,14 +29,14 @@ This skill comes from a real build: the opening of the Mainmast Media site (see 
 4. **One hit = several answers at once.** Inside about 100 ms: a squash, a small shake, a sound, a tap in the hand. Never one effect alone. Every tap in the hand needs a visible cause.
 5. **UI sounds are short, soft, and optional.** 30 to 150 ms for taps, mid-range pitch, quiet, and the page must work the same with sound off.
 6. **No sound before the first touch.** Every browser blocks it; an iPhone on silent usually mutes Web Audio too. An opening that plays by itself is silent on a first visit.
-7. **Touch in the hand: Android yes, iPhone only through the system switch.** `navigator.vibrate` works on Android, never in iOS Safari. Since iOS 17.4 a real tap on `<input type="checkbox" switch>` gives the system click in the hand; scripted toggling was closed in iOS 26.5. (Developer reports, not Apple documentation: say so, and ask for a test on a real iPhone.)
+7. **Touch in the hand: Android yes, iPhone only through the system switch.** `navigator.vibrate` works on Android, never in iOS Safari. Since iOS 17.4 Safari gives the system's small tap when a `<input type="checkbox" switch>` is flipped. Flipping a hidden one from the page as the finger lifts was felt on an iPhone 17 Pro Max in December 2026 (`SatisfyingSounds.buzz()` does this). Apple documents none of it and reports differ, so say so, and ask for a test on a real iPhone.
 8. **Short, rare, leavable.** Once per visit, never on every page. Finishes by itself in about 4 s if untouched. A Skip link. Reduced motion gets the still logo.
 
 ## What a visitor can get, by device
 
 | | Sees | Hears | Feels in the hand |
 |---|---|---|---|
-| iPhone | everything | after the first touch, usually only with the ring switch on | only a real system switch |
+| iPhone | everything | after the first touch, only with the ring switch on | the system switch tap (undocumented; felt on a real phone) |
 | Android | everything | after the first touch, if media volume is up | short vibrations |
 | Computer | everything | after the first click | nothing |
 
@@ -73,12 +73,16 @@ Springs: `cubic-bezier(.3,1.35,.5,1)` for things that pop in; `cubic-bezier(.2,.
 
 ## Sound (recipes in `references/sound-recipes.md`)
 
-- Make sounds in the browser with Web Audio: nothing to download, nothing to license, sample-exact timing.
-- Create or resume the `AudioContext` inside the first `pointerdown`/`keydown` (capture phase), and play nothing before that.
-- The client-approved soft recipe: pure sine tones that fall slightly, a 12 ms linear attack (no click at the front), everything through a 2.6 kHz low-pass. Tick 75 ms, knock 200 ms, click about 130 ms.
-- Rising pitch for progress (notes on a pentatonic scale; ticks that climb as tension grows). Falling pitch for landing.
+- Make sounds in the browser with Web Audio: nothing to download, nothing to license, sample-exact timing. `assets/satisfying-sounds.js` has six finished sets (wood, glide, drop, block, thock, bright), a page turn, and the touch answer.
+- **Two sizes of sound.** One fuller sound for the one big moment (the opening: *wood*), and a nearly weightless set for the many small touches inside the site (*glide*). This pairing was the client's choice after three rounds on a real phone.
+- **What annoys is loudness first, sharpness second.** So frequent sounds are quiet (peaks around 0.05 to 0.1), pure tones, soft start (12 ms), short damped tail, nothing bright, only consonant steps.
+- **Opening and closing are different sounds:** rising to open, falling to close.
+- **Phone speakers cannot play low notes.** Nothing under 300 Hz for small sounds; on touch devices shift the big sound about an octave up and a little louder.
+- Unlock the `AudioContext` on `pointerdown`, `pointerup`, `touchend`, `click`, `keydown` (capture phase). If a sound is asked for while the context is not yet running, **wait for `resume()` and then play**; do not drop it (on iOS that is every first touch).
+- Never force sound through an iPhone's silent mode: it would stop the visitor's own music.
+- Offer two or three sets on the real page and let the person pick by ear; do not argue for a sound in words.
 - Offer a sound switch and remember it (`localStorage`).
-- You cannot hear. Measure length, peak and clipping offline (OfflineAudioContext) and say the person has to judge by ear.
+- You cannot hear. Measure length, peak and clipping offline (`SatisfyingSounds.measure()`), and say the person has to judge by ear.
 
 ## Guards every opening needs
 
@@ -107,7 +111,8 @@ Once the opening works, the same feel should carry through the site, quietly:
 ## Questions people often ask next (answer them from the references)
 
 - "Make it work with my logo / SVG": replace the word and mark, or draw the logo letter by letter as SVG `<text>`/paths so each part can move (see the reference demo's `logo()` function).
-- "Can it vibrate on iPhone?": only via a real system switch (The switch). Be honest that it is unconfirmed by Apple.
+- "Can it vibrate on iPhone?": not with the vibration call. Safari's own switch tap can be used (`SatisfyingSounds.buzz()`); it was felt on a real iPhone 17 Pro Max but is undocumented by Apple, so it may change.
+- "Give me other sounds" / "too loud" / "too sharp": switch sets (`SatisfyingSounds.use('thock')`), or write a new one by the rules in `references/sound-recipes.md`, measure it, and put a chooser on their real page.
 - "Can it play sound on load?": no. Explain rule 6 and design for silence.
 - "Make it faster / calmer / more playful": change durations and overshoot, not the structure; keep the hit's parts together.
 - "Use it in React / Next / Vue": load the script once on the client (e.g. in a `useEffect` or a client-only component) with `window.SATISFYING_OPENING` set before it; nothing else changes.
@@ -116,10 +121,11 @@ Once the opening works, the same feel should carry through the site, quietly:
 ## Files
 
 - `assets/satisfying-opening.js`: drop-in The press, configurable, all guards built in, plus `press()`, `unfold()`, `sfx()`, `buzz()` helpers.
+- `assets/satisfying-sounds.js`: six sound sets, a page turn, the touch answer for Android and iPhone, `data-sound` attributes for no-code use, and `measure()`.
 - `assets/five-openings-reference.html`: the original working demo of all five openings (`?o=1..5`), the source for mechanics of 1, 3, 4 and 5.
 - `references/research.md`: the eight findings with sources.
 - `references/five-openings.md`: each opening step by step, with timings.
 - `references/motion-recipes.md`: keyframes, springs, handoff.
-- `references/sound-recipes.md`: soft and bright sound sets, unlocking, measuring.
+- `references/sound-recipes.md`: the six sets with exact recipes and measurements, the research on pleasant sounds, what a real iPhone taught, the touch answer.
 - `references/pitfalls.md`: bugs met in real builds and their fixes.
 - `references/case-study.md`: how the Mainmast Media opening was made, decision by decision.

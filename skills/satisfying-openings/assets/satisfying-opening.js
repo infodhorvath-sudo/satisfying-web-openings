@@ -45,19 +45,21 @@
 
   /* ---------- sound: made in the browser, soft, short, never before the first touch ---------- */
   var AC = null, out = null;
+  var PH = window.matchMedia('(pointer:coarse)').matches;   /* a phone speaker cannot play low notes: there the sounds sit an octave higher, a little louder */
   var soundOn = C.sound && localStorage.getItem(C.key + ':sound') !== 'off';
   function unlock() {
     try {
       if (!AC) {
         var Ctor = window.AudioContext || window.webkitAudioContext; if (!Ctor) return;
-        AC = new Ctor(); out = AC.createGain(); out.gain.value = 0.7;
+        AC = new Ctor(); out = AC.createGain(); out.gain.value = PH ? 1 : 0.7;
         var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600; lp.Q.value = 0.5;
         out.connect(lp); lp.connect(AC.destination);
       }
       if (AC.state !== 'running') AC.resume();
     } catch (e) { /* no sound is a valid outcome */ }
   }
-  ['pointerdown', 'pointerup', 'click', 'keydown'].forEach(function (t) { document.addEventListener(t, unlock, true); });
+  /* touchend matters: on an iPhone the engine only wakes as the finger lifts */
+  ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (t) { document.addEventListener(t, unlock, true); });
   function tone(f0, f1, t, dur, vol, sweep) {
     var o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine';
     o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + (sweep || dur));
@@ -71,19 +73,46 @@
     s.buffer = b; f.type = type; f.frequency.value = freq; g.gain.value = vol;
     s.connect(f); f.connect(g); g.connect(out); s.start(t);
   }
+  /* the "wood" set. More sets (glide, drop, block, thock, bright) are in satisfying-sounds.js */
   var SND = {
-    tick: function (t, f) { f = Math.min(f || 330, 880); tone(f, f * 0.8, t, 0.075, 0.11); },
-    knock: function (t) { tone(165, 88, t, 0.2, 0.34, 0.11); tone(330, 200, t, 0.09, 0.12); noise(t, 0.04, 0.05, 'lowpass', 420); },
-    click: function (t) { tone(400, 320, t, 0.05, 0.09); tone(270, 190, t + 0.04, 0.09, 0.14); }
+    tick: function (t, f) { f = f || 330; if (PH) { f = Math.min(f * 1.7, 1150); tone(f, f * 0.8, t, 0.07, 0.2); } else { f = Math.min(f, 880); tone(f, f * 0.8, t, 0.075, 0.11); } },
+    knock: function (t) { if (PH) { tone(340, 185, t, 0.19, 0.42, 0.1); tone(680, 410, t, 0.08, 0.18); noise(t, 0.035, 0.09, 'lowpass', 950); } else { tone(165, 88, t, 0.2, 0.34, 0.11); tone(330, 200, t, 0.09, 0.12); noise(t, 0.04, 0.05, 'lowpass', 420); } },
+    click: function (t) { if (PH) { tone(660, 530, t, 0.05, 0.16); tone(450, 320, t + 0.04, 0.09, 0.22); } else { tone(400, 320, t, 0.05, 0.09); tone(270, 190, t + 0.04, 0.09, 0.14); } }
   };
-  function sfx(name, arg) { if (soundOn && AC && AC.state === 'running') SND[name](AC.currentTime + 0.002, arg); }
-  function buzz(p) { if (C.haptics && navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} } }
+  /* on an iPhone the engine wakes a moment after the finger lifts: the sound waits for it instead of being dropped */
+  function sfx(name, arg) {
+    if (!soundOn || !AC) return;
+    function go() { try { SND[name](AC.currentTime + 0.002, arg); } catch (e) {} }
+    if (AC.state === 'running') go();
+    else { try { var p = AC.resume(); if (p && p.then) p.then(function () { if (AC.state === 'running') go(); }, function () {}); } catch (e) {} }
+  }
+  /* touch in the hand. Android: the vibration motor. iPhone: Safari gives its own small tap when a system switch
+     is flipped (iOS 17.4+), so one hidden switch is flipped: once for a light press, twice for a strong one,
+     and only as the finger lifts. Felt on an iPhone 17 Pro Max, December 2026; undocumented, so it may change. */
+  var lastBuzz = 0, lastStrong = false, fingerDown = false;
+  document.addEventListener('pointerdown', function () { fingerDown = true; setTimeout(function () { fingerDown = false; }, 0); }, true);
+  function flip() {
+    try {
+      var l = document.createElement('label'), i = document.createElement('input');
+      l.setAttribute('aria-hidden', 'true'); l.style.display = 'none'; i.type = 'checkbox'; i.setAttribute('switch', '');
+      l.appendChild(i); document.head.appendChild(l); l.click(); document.head.removeChild(l);
+    } catch (e) {}
+  }
+  function buzz(p) {
+    if (!C.haptics) return;
+    if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} return; }
+    if (fingerDown) return;
+    var now = Date.now(), strong = p >= 12;
+    if (now - lastBuzz < 70) { if (strong && !lastStrong) { lastStrong = true; setTimeout(flip, 110); } return; }
+    lastBuzz = now; lastStrong = strong; flip(); if (strong) setTimeout(flip, 110);
+  }
   function setSound(on) { soundOn = !!on; localStorage.setItem(C.key + ':sound', on ? 'on' : 'off'); }
 
   /* ---------- small helpers other parts of the site can reuse ---------- */
   /* a thing that gives under the finger: sinks at once, pops on release */
   function press(el, down, up) {
     down = down || 0.94; up = up || 1.05;
+    if (!navigator.vibrate) el.addEventListener('click', function () { buzz(8); });   /* iPhone: the tap comes as the finger lifts */
     el.addEventListener('pointerdown', function () {
       sfx('tick', 330); buzz(8);
       if (!reduce) el.animate({ transform: ['scale(1)', 'scale(' + down + ')'] }, { duration: 150, easing: 'ease-out', fill: 'forwards' });

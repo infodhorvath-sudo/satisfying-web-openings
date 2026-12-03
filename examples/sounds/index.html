@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satisfying sounds: the sound board</title>
+<meta name="description" content="Six sets of small touch sounds for web pages, made by the browser. Press to hear them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#111;--blue:#2E6BFF;--mute:#5f5d57;--line:#d9d7d0;--soft:#f3f2ee}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.5 Archivo,system-ui,sans-serif}
+  a{color:inherit;text-underline-offset:.2em}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(18px,4vw,48px) 80px}
+  .top{display:flex;justify-content:space-between;gap:1rem;align-items:center;font-weight:500;margin-bottom:clamp(28px,7vh,72px)}
+  .top a{text-decoration:none}
+  h1{font:400 clamp(2.2rem,6vw,4.4rem)/1 "Archivo Black",sans-serif;letter-spacing:-.025em;margin:0 0 .4em}
+  .lead{font-size:clamp(1.05rem,1.5vw,1.25rem);max-width:42rem;margin:0 0 .8rem}
+  .mute{color:var(--mute)}
+  .set{border-top:1.5px solid var(--ink);padding:1.3rem 0 1.6rem;margin-top:1.6rem;display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr);gap:1rem 2.5rem;align-items:start}
+  .set h2{font:600 1.45rem/1.15 Archivo,sans-serif;margin:0 0 .35rem;display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+  .set h2 small{font:500 .8rem/1 Archivo,sans-serif;color:#fff;background:var(--blue);border-radius:99px;padding:.35em .7em}
+  .set p{margin:0;color:var(--mute);font-size:1rem}
+  .set code{font:13px/1.4 ui-monospace,Menlo,monospace;color:var(--mute);display:block;margin-top:.6rem}
+  .pads{display:flex;flex-wrap:wrap;gap:10px}
+  .pad{font:500 17px/1 Archivo,sans-serif;min-width:104px;min-height:64px;border:1.5px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);cursor:pointer;padding:0 18px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .pad:hover{background:var(--soft)}
+  .pad.run{border-style:dashed}
+  #snd{font:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;color:inherit}
+  pre{background:var(--soft);border-radius:14px;padding:1rem 1.2rem;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,monospace;margin:.8rem 0 0}
+  h3{font:600 1.3rem/1.2 Archivo,sans-serif;margin:3.5rem 0 .4rem}
+  @media (max-width:760px){.set{grid-template-columns:minmax(0,1fr)}.pad{min-width:calc(33.3% - 7px);padding:0 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../../">← Satisfying web openings</a><button type="button" id="snd">Sound is on</button></div>
+  <h1>The sound board</h1>
+  <p class="lead">Six sets of the same few sounds: a small touch, a hit, something opens, something closes, a switch. All made by your browser, no files. Press to hear them.</p>
+  <p class="mute">On an iPhone, turn the ring switch on: silent mode mutes web sounds. On a phone you also get a tap in the hand.</p>
+  <div id="sets"></div>
+
+  <h3>Use them</h3>
+  <p class="mute">One file, no dependencies. Without writing code:</p>
+<pre>&lt;script src="satisfying-sounds.js" defer&gt;&lt;/script&gt;
+&lt;button data-sound="tick"&gt;Save&lt;/button&gt;
+&lt;button data-sound="open"&gt;Menu&lt;/button&gt;</pre>
+  <p class="mute" style="margin-top:1rem">Or from code:</p>
+<pre>SatisfyingSounds.use('glide');
+SatisfyingSounds.play('open');
+SatisfyingSounds.buzz(14);</pre>
+  <p style="margin-top:1.2rem"><a href="https://github.com/infodhorvath-sudo/satisfying-web-openings/blob/main/skills/satisfying-openings/assets/satisfying-sounds.js">Get satisfying-sounds.js</a> · <a href="https://github.com/infodhorvath-sudo/satisfying-web-openings/blob/main/skills/satisfying-openings/references/sound-recipes.md">How they were made</a></p>
+</div>
+
+<script src="../../skills/satisfying-openings/assets/satisfying-sounds.js"></script>
+<script>
+(function () {
+  var S = window.SatisfyingSounds, root = document.getElementById('sets');
+  var LABEL = { tick: 'Tick', knock: 'Knock', open: 'Open', shut: 'Close', click: 'Switch', page: 'Page turn', note: 'Note', thud: 'Thud' };
+  var TAG = { wood: 'The opening', glide: 'Inside the site' };
+  var SCALE = [0, 2, 4, 7, 9, 12, 14, 16];
+  S.sets.forEach(function (set) {
+    var sec = document.createElement('section'); sec.className = 'set';
+    sec.innerHTML = '<div><h2>' + set.name + (TAG[set.key] ? ' <small>' + TAG[set.key] + '</small>' : '') + '</h2><p>' + set.about + '</p><code>SatisfyingSounds.use(\'' + set.key + '\')</code></div><div class="pads"></div>';
+    var pads = sec.lastChild;
+    set.sounds.forEach(function (n) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'pad'; b.textContent = LABEL[n] || n;
+      b.addEventListener('pointerdown', function () { S.play(n, undefined, set.key); S.buzz(n === 'tick' || n === 'click' ? 8 : 14); });
+      if (!navigator.vibrate) b.addEventListener('click', function () { S.buzz(n === 'tick' || n === 'click' ? 8 : 14); });
+      pads.appendChild(b);
+    });
+    /* a rising run: how ticks sound when they follow each other, as in a slide or a pull */
+    var r = document.createElement('button'); r.type = 'button'; r.className = 'pad run'; r.textContent = 'Rising run';
+    r.addEventListener('click', function () { SCALE.forEach(function (st, i) { setTimeout(function () { S.play(set.sounds.indexOf('note') > -1 ? 'note' : 'tick', 330 * Math.pow(2, st / 12), set.key); }, i * 70); }); });
+    pads.appendChild(r);
+    root.appendChild(sec);
+  });
+  var snd = document.getElementById('snd');
+  function label() { snd.textContent = S.enabled ? 'Sound is on' : 'Sound is off'; }
+  label(); snd.addEventListener('click', function () { S.enable(!S.enabled); label(); S.play('click'); });
+})();
+</script>
+</body>
+</html>

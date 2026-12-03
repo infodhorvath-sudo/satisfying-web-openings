@@ -6,7 +6,7 @@
 
 It comes out of a real build. We designed the opening of the [Mainmast Media](examples/mainmast/) site with Claude: research first, five openings to try, the client picked one, and it shipped. This repository packages everything we learned so your Claude can do the same for your site, and keep going when you ask for more.
 
-**[Try it live](https://infodhorvath-sudo.github.io/satisfying-web-openings/)** · **[Play all five openings](https://infodhorvath-sudo.github.io/satisfying-web-openings/examples/mainmast/demo.html?o=2)** · **[Install](#install)**
+**[Try it live](https://infodhorvath-sudo.github.io/satisfying-web-openings/)** · **[Hear the sounds](https://infodhorvath-sudo.github.io/satisfying-web-openings/examples/sounds/)** · **[Play all five openings](https://infodhorvath-sudo.github.io/satisfying-web-openings/examples/mainmast/demo.html?o=2)** · **[Install](#install)**
 
 ## The five openings
 
@@ -16,6 +16,35 @@ It comes out of a real build. We designed the opening of the [Mainmast Media](ex
 | Nothing to do. The name lands with weight, then the flag clicks on. | Press the round. A ring fills. Let go and it opens into the name. | Slide along a ghost name. Each letter inks in with a rising note. | Pull the flag back on a rubber band. Harder pull, harder hit. | Flip one real switch. On iPhone, the click is felt in the hand. |
 
 The grey circle is the finger. The GIFs have no sound; [the live demo](https://infodhorvath-sudo.github.io/satisfying-web-openings/examples/mainmast/demo.html?o=2) does, after your first click.
+
+## The sounds
+
+<a href="https://infodhorvath-sudo.github.io/satisfying-web-openings/examples/sounds/"><img src="docs/images/sound-board.png" alt="The sound board: six sets of touch sounds you can press and hear" width="100%"></a>
+
+Six sets of small touch sounds, all made by the browser: no audio files, nothing to license. **[Press them on the sound board](https://infodhorvath-sudo.github.io/satisfying-web-openings/examples/sounds/)** (on an iPhone, turn the ring switch on).
+
+| Set | What it's like | Good for |
+|---|---|---|
+| **Opening wood** | round and woody, falls a little | one big moment, like the opening |
+| **Glide** | one pure tone that slides up to open, down to close | every small touch inside a site |
+| **Warm drop** | two steady notes a fifth apart | calm, musical pages |
+| **Soft block** | a small wooden block | crisp but gentle |
+| **Thock** | a good keyboard key | tools and dense interfaces |
+| **Bright** | the first version: sharper, louder | playful pages and games |
+
+Plus a paper page turn, and a tap in the hand on Android and iPhone.
+
+These are the real sounds of the Mainmast Media site. It took three rounds on the founder's own iPhone to get there: two rounds modelled on objects (glass, pebbles, cork) were rejected, and the third, built from research on why sounds annoy (loudness first, sharpness second), got "Now we're talking". The site uses **wood for the opening and Glide for everything inside**.
+
+Use them with one file and no code:
+
+```html
+<script src="satisfying-sounds.js" defer></script>
+<button data-sound="tick">Save</button>
+<button data-sound="open">Menu</button>
+```
+
+Or from code: `SatisfyingSounds.use('glide')`, `SatisfyingSounds.play('open')`, `SatisfyingSounds.buzz(14)`. Get [`satisfying-sounds.js`](skills/satisfying-openings/assets/satisfying-sounds.js); the recipes and measurements are in [`sound-recipes.md`](skills/satisfying-openings/references/sound-recipes.md).
 
 ## Install
 
@@ -82,6 +111,7 @@ Give my site an opening that feels satisfying. The logo is in ./public/logo.svg.
 Show me two openings for a calm, premium brand and tell me which you'd pick.
 Build The press with our name and our orange.
 Make every button and menu on the site feel physical, with soft sounds.
+These sounds are too sharp. Give me three quieter sets to try on my phone.
 Can my page vibrate on iPhone? Can it play a sound when it loads?
 Our intro feels cheap and slow. What's wrong with it?
 ```
@@ -97,14 +127,16 @@ skills/satisfying-openings/
 │   ├── research.md                  eight findings, with sources and how firm each one is
 │   ├── five-openings.md             each opening step by step, with timings and numbers
 │   ├── motion-recipes.md            springs, overshoot, squash, shake, ripple, handoff
-│   ├── sound-recipes.md             browser-made UI sounds: soft set, bright set, measuring
+│   ├── sound-recipes.md             six sound sets with recipes, the research, what an iPhone taught
 │   ├── pitfalls.md                  what broke in real builds and how it was fixed
 │   └── case-study.md                how the Mainmast Media opening was made
 └── assets/
     ├── satisfying-opening.js        drop-in "The press" for any brand, no dependencies
+    ├── satisfying-sounds.js         six sets of touch sounds + the tap in the hand, no dependencies
     └── five-openings-reference.html all five openings, working, in one file
 examples/
 ├── starter/                         the drop-in on a sample brand
+├── sounds/                          the sound board: press and hear every sound
 └── mainmast/                        the original research page and demo (case study)
 ```
 
@@ -129,7 +161,7 @@ Put `data-opening-target` on your nav logo (the name flies there at the end) and
 4. **One hit is several answers at once:** squash, shake, sound, vibration, all in the same frame.
 5. **Sounds are short and soft** (30 to 150 ms), and the page works the same without them.
 6. **No sound before the first touch.** Browsers forbid it, and silent iPhones mute it.
-7. **Vibration works on Android only.** On iPhone, only a real system switch clicks in the hand.
+7. **Vibration works on Android only.** On iPhone, Safari's own switch tap can be used instead.
 8. **Short, rare, leavable:** once per visit, about four seconds, a Skip link.
 
 <img src="docs/images/devices.png" alt="What a visitor can get by device: everyone sees everything; sound only after the first touch; vibration on Android, and on iPhone only through a real switch" width="100%">
@@ -148,8 +180,10 @@ The full story is in [`case-study.md`](skills/satisfying-openings/references/cas
 
 ## Honest limits
 
-- The sounds were measured (length, loudness, no clipping), not heard by Claude. You judge them by ear.
-- Built and checked in Chrome at 390 px and on desktop, with real pointer events. Not yet checked on real phones, Safari or Firefox. Android vibration and the iPhone switch click come from documentation and developer reports, not from a test on a device.
+- The sounds were measured (length, loudness, no clipping), not heard by Claude. They were chosen by ear by the founder on one phone, an iPhone 17 Pro Max. You judge them on yours.
+- The tap in the hand on iPhone was felt on that same phone in December 2026. Apple does not document it, so it may stop working.
+- Built and checked in Chrome at 390 px and on desktop, with real pointer events. Not checked on Android phones, Firefox, or desktop Safari. Android vibration comes from documentation, not from a test on a device.
+- The drop-in opening got the iPhone fixes after that phone test; the drop-in itself has not yet been tried on an iPhone.
 - Browser rules on sound and vibration change. The skill tells Claude to check for newer facts when a decision depends on them.
 
 Found something on a real phone? Please [open an issue](https://github.com/infodhorvath-sudo/satisfying-web-openings/issues).
